@@ -1,0 +1,57 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0F0B08;
+  }
+  body {
+    @apply bg-deepBlack text-softGray;
+    font-family: var(--font-raleway), sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-cinzel), serif;
+  }
+  .hindi-heading {
+    font-family: var(--font-hindi), sans-serif;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gold hover:bg-[#d4a040] text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl;
+  }
+  
+  .btn-secondary {
+    @apply bg-darkBronze hover:bg-mutedBrown text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300;
+  }
+  
+  .card {
+    @apply bg-white rounded-xl shadow-lg p-6 hover:shadow-2xl transition-shadow duration-300 border border-softGray/20;
+  }
+  
+  .section-title {
+    @apply text-4xl md:text-5xl font-bold text-center mb-12 text-darkBrown;
+  }
+  
+  .hindi-text {
+    @apply font-hindi;
+  }
+  
+  .gradient-gold {
+    @apply bg-gradient-to-r from-gold via-[#d4a040] to-gold;
+  }
+  
+  .gradient-dark {
+    @apply bg-gradient-to-br from-deepBlack via-darkBrown to-darkSlate;
+  }
+  
+  .text-muted {
+    @apply text-warmGray;
+  }
+  
+  .text-light {
+    @apply text-softGray;
+  }
+}
