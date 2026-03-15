@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect, useRef } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname, useRouter } from 'next/navigation'
 import { FaBars, FaTimes, FaUserCircle, FaSignOutAlt, FaTachometerAlt } from 'react-icons/fa'
 import { auth } from '@/lib/firebase'
@@ -16,13 +17,11 @@ export default function Navbar() {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      // Only show delegate profile — admin uses sessionStorage, not Firebase Auth
       setUser(currentUser || null)
     })
     return () => unsubscribe()
   }, [])
 
-  // Close dropdown on outside click
   useEffect(() => {
     const handleClick = (e) => {
       if (menuRef.current && !menuRef.current.contains(e.target)) {
@@ -33,13 +32,16 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
+  // Close mobile menu on route change
+  useEffect(() => { setIsOpen(false) }, [pathname])
+
   const handleLogout = async () => {
     try {
       await signOut(auth)
       setShowUserMenu(false)
       router.push('/')
-    } catch (error) {
-      console.error('Logout error:', error)
+    } catch (err) {
+      console.error('Logout error:', err)
     }
   }
 
@@ -54,20 +56,32 @@ export default function Navbar() {
 
   return (
     <nav className="fixed w-full z-50 bg-deepBlack/95 backdrop-blur-sm border-b border-mutedBrown">
-      <div className="container mx-auto px-4 max-w-[1200px]">
-        <div className="flex justify-between items-center h-20">
+      <div className="mx-auto px-4 max-w-[1200px]">
+
+        {/* Top bar — always visible */}
+        <div className="flex items-center justify-between h-16">
+
           {/* Logo */}
-          <Link href="/" className="flex items-center">
-            <div className="text-2xl font-bold text-gold tracking-wide">THINK INDIA SVNIT</div>
+          <Link href="/" className="flex-shrink-0 block">
+            <div className="w-10 h-10 rounded-full overflow-hidden border border-gold/40">
+              <Image
+                src="/think-india-logo.png"
+                alt="Think India"
+                width={40}
+                height={40}
+                priority
+                className="w-full h-full object-cover"
+              />
+            </div>
           </Link>
 
-          {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-8">
+          {/* Desktop links — only on xl+ to avoid cramping */}
+          <div className="hidden xl:flex items-center gap-6">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 href={link.path}
-                className={`font-medium transition-colors duration-300 ${
+                className={`text-sm font-medium transition-colors duration-200 whitespace-nowrap ${
                   pathname === link.path ? 'text-gold' : 'text-white hover:text-gold'
                 }`}
               >
@@ -79,107 +93,91 @@ export default function Navbar() {
               <div className="relative" ref={menuRef}>
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center gap-2 bg-gold hover:bg-goldHover text-black font-bold py-2.5 px-4 rounded-md transition-all duration-300"
+                  className="flex items-center gap-2 bg-gold hover:bg-goldHover text-black font-bold py-2 px-4 rounded-md text-sm transition-all"
                 >
-                  <FaUserCircle className="text-xl" />
+                  <FaUserCircle />
                   <span>My Account</span>
                 </button>
-
                 {showUserMenu && (
                   <div className="absolute right-0 mt-2 w-52 bg-darkBronze border border-gold rounded-lg shadow-xl py-2 z-50">
-                    <Link
-                      href="/profile"
-                      onClick={() => setShowUserMenu(false)}
-                      className="flex items-center gap-3 px-4 py-3 text-white hover:bg-gold hover:text-black transition-colors"
-                    >
+                    <Link href="/profile" onClick={() => setShowUserMenu(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-white hover:bg-gold hover:text-black transition-colors text-sm">
                       <FaUserCircle /> View Profile
                     </Link>
-                    <Link
-                      href="/dashboard"
-                      onClick={() => setShowUserMenu(false)}
-                      className="flex items-center gap-3 px-4 py-3 text-white hover:bg-gold hover:text-black transition-colors"
-                    >
+                    <Link href="/dashboard" onClick={() => setShowUserMenu(false)}
+                      className="flex items-center gap-3 px-4 py-3 text-white hover:bg-gold hover:text-black transition-colors text-sm">
                       <FaTachometerAlt /> Dashboard
                     </Link>
                     <div className="border-t border-mutedBrown my-1" />
-                    <button
-                      onClick={handleLogout}
-                      className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500 hover:text-white transition-colors"
-                    >
+                    <button onClick={handleLogout}
+                      className="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-red-500 hover:text-white transition-colors text-sm">
                       <FaSignOutAlt /> Logout
                     </button>
                   </div>
                 )}
               </div>
             ) : (
-              <Link
-                href="/login"
-                className="bg-gold hover:bg-goldHover text-black font-bold py-2.5 px-6 rounded-md transition-all duration-300"
-              >
+              <Link href="/login"
+                className="bg-gold hover:bg-goldHover text-black font-bold py-2 px-5 rounded-md text-sm transition-all whitespace-nowrap">
                 Delegate Login
               </Link>
             )}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Hamburger — shows below xl */}
           <button
             onClick={() => setIsOpen(!isOpen)}
-            className="lg:hidden text-2xl text-white hover:text-gold transition-colors"
+            className="xl:hidden text-white hover:text-gold transition-colors p-2 -mr-1"
+            aria-label="Toggle menu"
           >
-            {isOpen ? <FaTimes /> : <FaBars />}
+            {isOpen ? <FaTimes size={20} /> : <FaBars size={20} />}
           </button>
         </div>
 
-        {/* Mobile Menu */}
+        {/* Mobile / tablet dropdown */}
         {isOpen && (
-          <div className="lg:hidden pb-4 border-t border-mutedBrown mt-2">
-            {navLinks.map((link) => (
-              <Link
-                key={link.path}
-                href={link.path}
-                onClick={() => setIsOpen(false)}
-                className={`block py-3 font-medium transition-colors ${
-                  pathname === link.path ? 'text-gold' : 'text-white hover:text-gold'
-                }`}
-              >
-                {link.name}
-              </Link>
-            ))}
+          <div className="xl:hidden border-t border-mutedBrown py-3">
+            <div className="flex flex-col">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.path}
+                  href={link.path}
+                  onClick={() => setIsOpen(false)}
+                  className={`py-3 px-1 text-sm font-medium border-b border-mutedBrown/30 transition-colors ${
+                    pathname === link.path ? 'text-gold' : 'text-white hover:text-gold'
+                  }`}
+                >
+                  {link.name}
+                </Link>
+              ))}
 
-            {user ? (
-              <>
-                <Link
-                  href="/profile"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 py-3 text-white hover:text-gold transition-colors"
-                >
-                  <FaUserCircle /> My Profile
-                </Link>
-                <Link
-                  href="/dashboard"
-                  onClick={() => setIsOpen(false)}
-                  className="flex items-center gap-2 py-3 text-white hover:text-gold transition-colors"
-                >
-                  <FaTachometerAlt /> Dashboard
-                </Link>
-                <button
-                  onClick={() => { setIsOpen(false); handleLogout() }}
-                  className="flex items-center gap-2 py-3 text-red-400 hover:text-red-300 transition-colors"
-                >
-                  <FaSignOutAlt /> Logout
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                onClick={() => setIsOpen(false)}
-                className="block mt-4 bg-gold hover:bg-goldHover text-black font-bold py-3 px-6 rounded-md text-center transition-all"
-              >
-                Delegate Login
-              </Link>
-            )}
+              <div className="pt-3">
+                {user ? (
+                  <>
+                    <Link href="/profile" onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-2 py-3 text-sm text-white hover:text-gold transition-colors">
+                      <FaUserCircle /> My Profile
+                    </Link>
+                    <Link href="/dashboard" onClick={() => setIsOpen(false)}
+                      className="flex items-center gap-2 py-3 text-sm text-white hover:text-gold transition-colors">
+                      <FaTachometerAlt /> Dashboard
+                    </Link>
+                    <button onClick={() => { setIsOpen(false); handleLogout() }}
+                      className="flex items-center gap-2 py-3 text-sm text-red-400 hover:text-red-300 transition-colors">
+                      <FaSignOutAlt /> Logout
+                    </button>
+                  </>
+                ) : (
+                  <Link href="/login" onClick={() => setIsOpen(false)}
+                    className="block bg-gold hover:bg-goldHover text-black font-bold py-3 px-6 rounded-md text-center text-sm transition-all">
+                    Delegate Login
+                  </Link>
+                )}
+              </div>
+            </div>
           </div>
         )}
+
       </div>
     </nav>
   )
