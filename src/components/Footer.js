@@ -33,10 +33,10 @@ export default function Footer() {
           <div>
             <h4 className="text-lg font-semibold mb-4 text-white">Follow Us</h4>
             <div className="flex gap-4 text-2xl">
-              <a href="#" className="text-warmGray hover:text-gold transition-colors hover:scale-110 transform duration-300">
+              <a href="https://www.instagram.com/chhatrasansad.svnit?igsh=MTVlajVvZDkwaXdmZg==" className="text-warmGray hover:text-gold transition-colors hover:scale-110 transform duration-300">
                 <FaInstagram />
               </a>
-              <a href="#" className="text-warmGray hover:text-gold transition-colors hover:scale-110 transform duration-300">
+              <a href="https://www.linkedin.com/company/thinkindiaorg/" className="text-warmGray hover:text-gold transition-colors hover:scale-110 transform duration-300">
                 <FaLinkedin />
               </a>
               <a href="#" className="text-warmGray hover:text-gold transition-colors hover:scale-110 transform duration-300">
