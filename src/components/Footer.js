@@ -48,6 +48,7 @@ export default function Footer() {
 
         <div className="border-t border-mutedBrown pt-8 text-center text-warmGray">
           <p>&copy; 2026 Think India SVNIT. All rights reserved.</p>
+          <p className="text-xs mt-1 text-warmGray/60">Designed &amp; Developed by Ayushman Singh</p>
         </div>
       </div>
     </footer>
