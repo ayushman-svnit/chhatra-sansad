@@ -24,6 +24,10 @@ const notoSansDevanagari = Noto_Sans_Devanagari({
 export const metadata = {
   title: 'छात्र संसद - Think India Youth Parliament',
   description: 'National Youth Parliament organized by Think India',
+  icons: {
+    icon: '/fav.png',
+    apple: '/fav.png',
+  },
 }
 
 export default function RootLayout({ children }) {
