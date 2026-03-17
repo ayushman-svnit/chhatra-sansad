@@ -43,8 +43,8 @@ export default function Gallery() {
         <div className="container mx-auto px-4 max-w-[1200px] text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <FaCamera className="text-5xl text-gold mx-auto mb-4" />
-            <h1 className="text-5xl md:text-6xl font-bold text-gold mb-4 uppercase tracking-wider">Gallery</h1>
-            <p className="text-xl text-softGray">Moments from छात्र संसद 2026</p>
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold text-gold mb-4 uppercase tracking-wider">Gallery</h1>
+            <p className="text-base sm:text-lg text-softGray">Moments from छात्र संसद 2026</p>
           </motion.div>
         </div>
       </section>

@@ -39,11 +39,11 @@ export default function Speakers() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-gold mb-4 uppercase tracking-wider"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-gold mb-4 uppercase tracking-wider"
           >
             Speakers & Guests
           </motion.h1>
-          <p className="text-xl text-softGray">Distinguished Leaders and Experts</p>
+          <p className="text-base sm:text-lg text-softGray">Distinguished Leaders and Experts</p>
         </div>
       </section>
 

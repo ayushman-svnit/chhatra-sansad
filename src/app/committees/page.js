@@ -70,7 +70,7 @@ export default function Committees() {
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl md:text-6xl font-bold text-gold mb-6 uppercase tracking-wider"
+            className="text-4xl sm:text-5xl md:text-6xl font-bold text-gold mb-6 uppercase tracking-wider"
           >
             COMMITTEES
           </motion.h1>

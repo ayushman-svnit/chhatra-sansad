@@ -58,7 +58,7 @@ export default function Announcements() {
           <motion.h1
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="text-5xl font-bold text-gold mb-4 uppercase tracking-wider"
+            className="text-4xl sm:text-5xl font-bold text-gold mb-4 uppercase tracking-wider"
             style={{ textShadow: '0 0 40px rgba(199,147,48,0.3)' }}
           >
             Announcements
