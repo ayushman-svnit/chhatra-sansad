@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { FaTrophy, FaStar, FaMedal, FaUniversity, FaEnvelope, FaIdCard, FaUserCircle, FaScroll } from 'react-icons/fa'
+import { FaStar, FaUniversity, FaEnvelope, FaIdCard, FaUserCircle, FaScroll } from 'react-icons/fa'
 import { auth, db } from '@/lib/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, query, where, getDocs } from 'firebase/firestore'
@@ -13,7 +13,6 @@ export default function Profile() {
   const [loading, setLoading] = useState(true)
   const [delegate, setDelegate] = useState(null)
   const [agenda, setAgenda] = useState(null)
-  const [rank, setRank] = useState(null)
 
   useEffect(() => {
     let isMounted = true
@@ -34,15 +33,6 @@ export default function Profile() {
             d => d.data().name?.trim().toLowerCase() === delegateData.committee?.trim().toLowerCase()
           )
           if (matched && isMounted) setAgenda(matched.data().agenda || null)
-
-          const allSnap = await getDocs(
-            query(collection(db, 'delegates'), where('committee', '==', delegateData.committee))
-          )
-          const sorted = allSnap.docs
-            .map(d => ({ email: d.data().email, score: d.data().score || 0 }))
-            .sort((a, b) => b.score - a.score)
-          const r = sorted.findIndex(d => d.email === user.email) + 1
-          if (isMounted) setRank(r)
         }
       } catch (err) {
         console.error('Profile fetch error:', err)
@@ -114,41 +104,24 @@ export default function Profile() {
                   <span className="bg-gold/20 border border-gold/50 text-gold px-3 py-1 rounded-md text-xs md:text-sm font-semibold">
                     {delegate.committee}
                   </span>
-                  <span className="bg-gold/10 border border-gold/30 text-softGray px-3 py-1 rounded-md text-xs md:text-sm">
-                    Score: <span className="text-gold font-bold">{delegate.score || 0}</span>
-                  </span>
-                  {rank && (
-                    <span className="bg-gold/10 border border-gold/30 text-softGray px-3 py-1 rounded-md text-xs md:text-sm">
-                      Rank <span className="text-gold font-bold">#{rank}</span>
-                    </span>
-                  )}
                 </div>
               </div>
             </div>
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-3 gap-3 md:gap-5 mb-5 md:mb-6">
-            {[
-              { label: 'Score', value: delegate.score || 0, icon: <FaTrophy /> },
-              { label: 'Rank', value: rank ? `#${rank}` : '—', icon: <FaMedal /> },
-              { label: 'Portfolio', value: delegate.portfolio || '—', icon: <FaStar />, small: true },
-            ].map((stat, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: i * 0.1 }}
-                className="rounded-xl p-3 sm:p-4 md:p-5 text-center"
-                style={{ background: '#16120F', border: '1px solid #413A30' }}
-              >
-                <div className="text-xl md:text-2xl mb-2 flex justify-center text-gold">{stat.icon}</div>
-                <div className={`font-bold mb-1 text-white ${stat.small ? 'text-xs sm:text-sm' : 'text-lg md:text-2xl'}`}>
-                  {stat.value}
-                </div>
-                <div className="text-warmGray text-xs">{stat.label}</div>
-              </motion.div>
-            ))}
+          <div className="grid grid-cols-1 gap-3 md:gap-5 mb-5 md:mb-6">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}
+              className="rounded-xl p-3 sm:p-4 md:p-5 flex items-center gap-4"
+              style={{ background: '#16120F', border: '1px solid #413A30' }}
+            >
+              <div className="text-xl md:text-2xl text-gold flex-shrink-0"><FaStar /></div>
+              <div>
+                <div className="text-warmGray text-xs uppercase tracking-wider mb-0.5">Portfolio</div>
+                <div className="text-white font-bold text-sm md:text-base">{delegate.portfolio || '—'}</div>
+              </div>
+            </motion.div>
           </div>
 
           {/* Delegate Information */}

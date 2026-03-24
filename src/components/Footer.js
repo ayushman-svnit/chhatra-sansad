@@ -10,7 +10,7 @@ export default function Footer() {
           <div>
             <h3 className="text-2xl font-bold text-gold mb-4">THINK INDIA SVNIT</h3>
             <p className="text-warmGray">
-              Student Parliament 2026
+              Chhatra Sansad 2026
             </p>
           </div>
 
@@ -22,8 +22,8 @@ export default function Footer() {
               <li><Link href="/about" className="text-warmGray hover:text-gold transition-colors">About</Link></li>
               <li><Link href="/committees" className="text-warmGray hover:text-gold transition-colors">Committees</Link></li>
               <li><Link href="/speakers" className="text-warmGray hover:text-gold transition-colors">Speakers</Link></li>
+              <li><Link href="/quiz" className="text-warmGray hover:text-gold transition-colors">Quiz</Link></li>
               <li><Link href="/gallery" className="text-warmGray hover:text-gold transition-colors">Gallery</Link></li>
-              <li><Link href="/leaderboard" className="text-warmGray hover:text-gold transition-colors">Leaderboard</Link></li>
               <li><Link href="/announcements" className="text-warmGray hover:text-gold transition-colors">Announcements</Link></li>
               <li><Link href="/login" className="text-warmGray hover:text-gold transition-colors">Delegate Login</Link></li>
             </ul>

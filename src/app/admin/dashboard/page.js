@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { FaUsers, FaTrophy, FaBell, FaImage, FaLandmark, FaMicrophone, FaUserShield } from 'react-icons/fa'
+import { FaUsers, FaBell, FaImage, FaLandmark, FaMicrophone, FaUserShield } from 'react-icons/fa'
 import { db } from '@/lib/firebase'
 import { collection, getCountFromServer } from 'firebase/firestore'
 import { getAdminSession, clearAdminSession } from '@/lib/adminAuth'
@@ -46,7 +46,6 @@ export default function AdminDashboard() {
 
   const adminLinks = [
     { title: 'Manage Delegates', link: '/admin/delegates', icon: <FaUsers />, desc: 'Add, edit, and manage delegates' },
-    { title: 'Update Scores', link: '/admin/scores', icon: <FaTrophy />, desc: 'Update delegate points' },
     { title: 'Manage Committees', link: '/admin/committees', icon: <FaLandmark />, desc: 'Add and edit committees & agendas' },
     { title: 'Manage Speakers', link: '/admin/speakers', icon: <FaMicrophone />, desc: 'Add and edit speakers' },
     { title: 'Announcements', link: '/admin/announcements', icon: <FaBell />, desc: 'Send announcements' },

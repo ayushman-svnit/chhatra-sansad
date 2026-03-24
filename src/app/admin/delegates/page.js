@@ -22,7 +22,6 @@ export default function ManageDelegates() {
     college: '',
     committee: '',
     portfolio: '',
-    score: 0,
     photo: '',
     delegateId: ''
   })
@@ -75,23 +74,21 @@ export default function ManageDelegates() {
         await addDoc(collection(db, 'delegates'), {
           name: formData.name,
           email: formData.email,
-          tempPassword: formData.password, // Store temporarily
+          tempPassword: formData.password,
           college: formData.college,
           committee: formData.committee,
           agenda: agenda,
           portfolio: formData.portfolio,
-          score: parseInt(formData.score) || 0,
           photo: formData.photo,
           delegateId: formData.delegateId,
           role: 'delegate',
-          needsActivation: true, // Flag to indicate account needs activation
+          needsActivation: true,
           createdAt: new Date()
         })
         
         alert('Delegate created! They need to complete registration at /login with their email and the password you set.')
       }
 
-      // Reset form
       setFormData({
         name: '',
         email: '',
@@ -99,7 +96,6 @@ export default function ManageDelegates() {
         college: '',
         committee: '',
         portfolio: '',
-        score: 0,
         photo: '',
         delegateId: ''
       })
@@ -123,7 +119,6 @@ export default function ManageDelegates() {
       college: delegate.college || '',
       committee: delegate.committee || '',
       portfolio: delegate.portfolio || '',
-      score: delegate.score || 0,
       photo: delegate.photo || '',
       delegateId: delegate.delegateId || ''
     })
@@ -190,7 +185,6 @@ export default function ManageDelegates() {
                 college: '',
                 committee: '',
                 portfolio: '',
-                score: 0,
                 photo: '',
                 delegateId: ''
               })
@@ -273,13 +267,7 @@ export default function ManageDelegates() {
                 className="px-4 py-3 bg-deepBlack text-white border border-mutedBrown rounded-lg focus:border-gold outline-none"
                 required
               />
-              <input
-                type="number"
-                placeholder="Initial Score (default: 0)"
-                value={formData.score}
-                onChange={(e) => setFormData({...formData, score: e.target.value})}
-                className="px-4 py-3 bg-deepBlack text-white border border-mutedBrown rounded-lg focus:border-gold outline-none"
-              />
+
               <input
                 type="text"
                 placeholder="Delegate ID (e.g., CS2026-LS-001)"
@@ -343,7 +331,6 @@ export default function ManageDelegates() {
                   <th className="text-left py-4 px-4 text-gold font-bold">Email</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">College</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">Committee</th>
-                  <th className="text-left py-4 px-4 text-gold font-bold">Score</th>
                   <th className="text-right py-4 px-4 text-gold font-bold">Actions</th>
                 </tr>
               </thead>
@@ -358,7 +345,6 @@ export default function ManageDelegates() {
                         {delegate.committee}
                       </span>
                     </td>
-                    <td className="py-4 px-4 text-gold font-bold">{delegate.score || 0}</td>
                     <td className="py-4 px-4 text-right">
                       <button
                         onClick={() => handleEdit(delegate)}

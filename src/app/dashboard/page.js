@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { FaUser, FaTrophy, FaIdCard, FaBell, FaLandmark, FaScroll } from 'react-icons/fa'
+import { FaUser, FaIdCard, FaBell, FaLandmark, FaScroll } from 'react-icons/fa'
 import { auth, db } from '@/lib/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
 import { collection, getDocs, orderBy, limit, query, where } from 'firebase/firestore'
@@ -51,7 +51,6 @@ export default function Dashboard() {
 
   const quickLinks = [
     { icon: <FaUser className="text-2xl md:text-3xl" />, title: 'My Profile', link: '/profile' },
-    { icon: <FaTrophy className="text-2xl md:text-3xl" />, title: 'Leaderboard', link: '/leaderboard' },
     { icon: <FaIdCard className="text-2xl md:text-3xl" />, title: 'Digital ID', link: '/id-card' },
   ]
 
@@ -108,9 +107,6 @@ export default function Dashboard() {
               <span className="bg-gold/20 border border-gold/40 text-gold px-3 py-1 rounded-md text-xs md:text-sm font-semibold">
                 {delegate.committee}
               </span>
-              <span className="bg-gold/10 border border-gold/30 text-softGray px-3 py-1 rounded-md text-xs md:text-sm">
-                Score: <span className="text-gold font-bold">{delegate.score || 0}</span>
-              </span>
               {delegate.delegateId && (
                 <span className="bg-gold/10 border border-gold/30 text-softGray px-3 py-1 rounded-md text-xs md:text-sm font-mono">
                   {delegate.delegateId}
@@ -121,7 +117,7 @@ export default function Dashboard() {
         </motion.div>
 
         {/* Quick Links */}
-        <div className="grid grid-cols-3 gap-3 md:gap-6 mb-6 md:mb-8">
+        <div className="grid grid-cols-2 gap-3 md:gap-6 mb-6 md:mb-8">
           {quickLinks.map((link, index) => (
             <Link key={index} href={link.link}>
               <motion.div

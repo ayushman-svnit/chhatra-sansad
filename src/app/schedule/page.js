@@ -5,50 +5,43 @@ import { FaClock, FaCalendarDay } from 'react-icons/fa'
 export default function Schedule() {
   const schedule = [
     {
-      day: 'Day 1 - April 15, 2026',
+      day: 'Day 1 — 4th April',
       sessions: [
-        { time: '09:00 AM', title: 'Registration & Welcome', desc: 'Delegate check-in and orientation' },
-        { time: '10:30 AM', title: 'Opening Ceremony', desc: 'Chief Guest address and event inauguration' },
-        { time: '12:00 PM', title: 'Committee Session 1', desc: 'Introduction to agendas and ice-breaking' },
-        { time: '02:00 PM', title: 'Lunch Break', desc: 'Networking opportunity' },
-        { time: '03:30 PM', title: 'Committee Session 2', desc: 'Formal debate begins' },
-        { time: '06:00 PM', title: 'Cultural Evening', desc: 'Performances and social mixer' }
+        { time: '8:15 – 9:00', title: 'Registration Process', desc: 'Delegate check-in and credential verification' },
+        { time: '9:00 – 10:15', title: 'Inauguration', desc: 'Chief Guest address and official event inauguration' },
+        { time: '10:30 – 12:30', title: 'Session 1', desc: 'Introduction to agendas and committee proceedings' },
+        { time: '12:30 – 2:00', title: 'Lunch', desc: 'Networking and informal consultations' },
+        { time: '2:00 – 4:30', title: 'Session 2', desc: 'Formal debate and moderated caucus' },
+        { time: '4:30 – 4:45', title: 'High Tea', desc: 'Refreshment break' },
+        { time: '4:45 – 6:00', title: 'Session 3', desc: 'Continued deliberations and unmoderated caucus' },
+        { time: '6:00 onwards', title: 'Cultural Program', desc: 'Performances and social mixer' },
       ]
     },
     {
-      day: 'Day 2 - April 16, 2026',
+      day: 'Day 2 — 5th April',
       sessions: [
-        { time: '09:00 AM', title: 'Committee Session 3', desc: 'Moderated caucus and discussions' },
-        { time: '11:00 AM', title: 'Crisis Update', desc: 'Dynamic scenario introduction' },
-        { time: '01:00 PM', title: 'Lunch Break', desc: 'Informal consultations' },
-        { time: '02:30 PM', title: 'Committee Session 4', desc: 'Resolution drafting' },
-        { time: '05:00 PM', title: 'Press Conference', desc: 'International Press coverage' },
-        { time: '07:00 PM', title: 'Delegate Social', desc: 'Networking dinner' }
-      ]
-    },
-    {
-      day: 'Day 3 - April 17, 2026',
-      sessions: [
-        { time: '09:00 AM', title: 'Committee Session 5', desc: 'Final debates and voting' },
-        { time: '11:30 AM', title: 'Closing Session', desc: 'Resolution presentation' },
-        { time: '01:00 PM', title: 'Lunch Break', desc: 'Final networking' },
-        { time: '02:30 PM', title: 'Award Ceremony', desc: 'Recognition of outstanding delegates' },
-        { time: '04:00 PM', title: 'Closing Ceremony', desc: 'Vote of thanks and farewell' }
+        { time: '8:30 – 9:30', title: 'Breakfast', desc: 'Morning networking' },
+        { time: '9:30 – 12:30', title: 'Session 4', desc: 'Resolution drafting and bloc negotiations' },
+        { time: '12:30 – 2:00', title: 'Lunch', desc: 'Informal consultations' },
+        { time: '2:00 – 4:00', title: 'Session 5', desc: 'Final debates and voting procedures' },
+        { time: '4:00 – 4:15', title: 'High Tea', desc: 'Refreshment break' },
+        { time: '4:15 – 5:00', title: 'Zero Hour', desc: 'Open floor discussions and special mentions' },
+        { time: '5:00 – 6:00', title: 'Closing Ceremony', desc: 'Award distribution, vote of thanks and farewell' },
       ]
     }
   ]
 
   return (
-    <main className="pt-20">
-      <section className="bg-gradient-to-r from-primary to-secondary text-white py-20">
-        <div className="container mx-auto px-4 text-center">
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">Event Schedule</h1>
-          <p className="text-xl md:text-2xl">Three Days of Intensive Parliamentary Action</p>
+    <main className="min-h-screen bg-deepBlack pt-20">
+      <section className="py-16 text-center">
+        <div className="container mx-auto px-4 max-w-[1200px]">
+          <h1 className="text-4xl md:text-5xl font-bold text-gold mb-4">Event Schedule</h1>
+          <p className="text-softGray text-lg">4th – 5th April 2026</p>
         </div>
       </section>
 
-      <section className="py-20 bg-light">
-        <div className="container mx-auto px-4">
+      <section className="pb-20">
+        <div className="container mx-auto px-4 max-w-[800px]">
           {schedule.map((day, dayIndex) => (
             <motion.div
               key={dayIndex}
@@ -58,19 +51,19 @@ export default function Schedule() {
               className="mb-12"
             >
               <div className="flex items-center gap-3 mb-6">
-                <FaCalendarDay className="text-3xl text-primary" />
-                <h2 className="text-3xl font-bold">{day.day}</h2>
+                <FaCalendarDay className="text-gold text-2xl" />
+                <h2 className="text-2xl font-bold text-gold">{day.day}</h2>
               </div>
-              <div className="space-y-4">
+              <div className="space-y-3">
                 {day.sessions.map((session, sessionIndex) => (
-                  <div key={sessionIndex} className="card flex gap-4">
-                    <div className="flex items-center gap-2 text-primary font-bold min-w-[100px]">
-                      <FaClock />
+                  <div key={sessionIndex} className="flex gap-4 bg-darkBronze border border-mutedBrown rounded-xl px-5 py-4">
+                    <div className="flex items-center gap-2 text-gold font-semibold min-w-[130px] text-sm">
+                      <FaClock className="flex-shrink-0" />
                       {session.time}
                     </div>
                     <div className="flex-1">
-                      <h3 className="text-xl font-bold mb-1">{session.title}</h3>
-                      <p className="text-gray-600">{session.desc}</p>
+                      <h3 className="text-white font-bold">{session.title}</h3>
+                      <p className="text-softGray text-sm mt-0.5">{session.desc}</p>
                     </div>
                   </div>
                 ))}

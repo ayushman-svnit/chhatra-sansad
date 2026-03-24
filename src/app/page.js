@@ -59,15 +59,15 @@ export default function Home() {
 
   const schedule = {
     day1: [
-      { time: '09:00 AM', event: 'Opening Ceremony', desc: 'Inauguration by the Chief Guest and introductory remarks' },
-      { time: '10:30 AM', event: 'Committee Sessions', desc: 'First round of debates and discussions' },
-      { time: '02:00 PM', event: 'Panel Discussion', desc: 'Expert panel on youth in politics' },
-      { time: '04:30 PM', event: 'Networking', desc: 'Interaction session for delegates and guests' }
+      { time: '9:00 AM', event: 'Inauguration', desc: 'Chief Guest address and official event inauguration' },
+      { time: '10:30 AM', event: 'Session 1', desc: 'Committee proceedings begin' },
+      { time: '2:00 PM', event: 'Session 2', desc: 'Formal debate and moderated caucus' },
+      { time: '6:00 PM', event: 'Cultural Program', desc: 'Performances and social mixer' },
     ],
     day2: [
-      { time: '09:30 AM', event: 'Debate Finals', desc: 'Final round of committee debates' },
-      { time: '02:00 PM', event: 'Awards', desc: 'Best delegate and commendations' },
-      { time: '04:00 PM', event: 'Closing Ceremony', desc: 'Vote of thanks' }
+      { time: '9:30 AM', event: 'Session 4', desc: 'Resolution drafting and bloc negotiations' },
+      { time: '4:15 PM', event: 'Zero Hour', desc: 'Open floor discussions and special mentions' },
+      { time: '5:00 PM', event: 'Closing Ceremony', desc: 'Award distribution and vote of thanks' },
     ]
   }
 
@@ -353,6 +353,12 @@ export default function Home() {
               </div>
             </div>
           ))}
+          <div className="text-center mt-10">
+            <Link href="/schedule"
+              className="inline-block border border-gold text-gold hover:bg-gold hover:text-black font-bold py-3 px-8 rounded-md text-sm transition-all duration-300 tracking-wider uppercase font-cinzel">
+              View Full Schedule
+            </Link>
+          </div>
         </div>
       </section>
 
