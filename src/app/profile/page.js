@@ -99,7 +99,7 @@ export default function Profile() {
                 <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gold mb-1 font-cinzel leading-tight">
                   {delegate.name}
                 </h1>
-                <p className="text-softGray text-sm md:text-base mb-4">{delegate.college}</p>
+                <p className="text-softGray text-sm md:text-base mb-4">{delegate.college || delegate.institute}</p>
                 <div className="flex flex-wrap gap-2 justify-center sm:justify-start">
                   <span className="bg-gold/20 border border-gold/50 text-gold px-3 py-1 rounded-md text-xs md:text-sm font-semibold">
                     {delegate.committee}
@@ -130,7 +130,7 @@ export default function Profile() {
             <h2 className="text-lg md:text-xl font-bold mb-5 text-gold font-cinzel">Delegate Information</h2>
             <div className="grid sm:grid-cols-2 gap-4 md:gap-5">
               <InfoRow icon={<FaEnvelope />} label="Email" value={delegate.email} />
-              <InfoRow icon={<FaUniversity />} label="College" value={delegate.college} />
+              <InfoRow icon={<FaUniversity />} label="Institute" value={delegate.college || delegate.institute} />
               <InfoRow icon={<FaStar />} label="Committee" value={delegate.committee} />
               <InfoRow icon={<FaIdCard />} label="Portfolio" value={delegate.portfolio} />
               {delegate.delegateId && (

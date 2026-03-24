@@ -105,56 +105,53 @@ export default function IDCard() {
               </div>
 
               {/* Card Body */}
-              <div className="px-6 py-5">
+              <div style={{ padding: '20px 24px' }}>
                 {/* Photo + Name */}
-                <div className="flex gap-4 items-center mb-5">
-                  <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0"
-                    style={{ border: '2px solid #C79330' }}>
+                <div style={{ display: 'flex', gap: '16px', alignItems: 'flex-start', marginBottom: '20px' }}>
+                  <div style={{ width: '80px', height: '80px', borderRadius: '12px', overflow: 'hidden', flexShrink: 0, border: '2px solid #C79330' }}>
                     {delegate.photo ? (
-                      <img src={delegate.photo} alt={delegate.name} className="w-full h-full object-cover" crossOrigin="anonymous" />
+                      <img src={delegate.photo} alt={delegate.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} crossOrigin="anonymous" />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-darkBronze text-gold text-4xl">
+                      <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#413A30', color: '#C79330', fontSize: '36px' }}>
                         <FaUserCircle />
                       </div>
                     )}
                   </div>
-                  <div>
-                    <p className="text-gold font-bold text-lg leading-tight">{delegate.name}</p>
-                    <p className="text-softGray text-xs mt-1">{delegate.college}</p>
-                    <span className="inline-block mt-2 px-3 py-0.5 rounded-full text-xs font-bold text-black"
-                      style={{ background: '#C79330' }}>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <p style={{ color: '#C79330', fontWeight: 'bold', fontSize: '18px', lineHeight: '1.2', margin: 0 }}>{delegate.name}</p>
+                    <p style={{ color: '#9CA3AF', fontSize: '11px', marginTop: '4px', marginBottom: '8px' }}>{delegate.college}</p>
+                    <div style={{ display: 'inline-block', background: '#C79330', color: '#000', fontWeight: 'bold', fontSize: '11px', padding: '3px 12px', borderRadius: '999px' }}>
                       {delegate.committee}
-                    </span>
+                    </div>
                   </div>
                 </div>
 
                 {/* Details */}
-                <div className="space-y-2 mb-4">
-                  <div className="flex justify-between items-center py-2 border-b" style={{ borderColor: '#413A30' }}>
-                    <span className="text-warmGray text-xs uppercase tracking-wider">Portfolio</span>
-                    <span className="text-white text-sm font-semibold text-right max-w-[200px]">{delegate.portfolio}</span>
+                <div style={{ marginBottom: '16px' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #413A30' }}>
+                    <span style={{ color: '#9CA3AF', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Portfolio</span>
+                    <span style={{ color: '#fff', fontSize: '13px', fontWeight: '600' }}>{delegate.portfolio}</span>
                   </div>
-                  <div className="flex justify-between items-center py-2 border-b" style={{ borderColor: '#413A30' }}>
-                    <span className="text-warmGray text-xs uppercase tracking-wider">Delegate ID</span>
-                    <span className="text-gold text-sm font-mono font-bold">{delegate.delegateId || '—'}</span>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '8px 0', borderBottom: '1px solid #413A30' }}>
+                    <span style={{ color: '#9CA3AF', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em' }}>Delegate ID</span>
+                    <span style={{ color: '#C79330', fontSize: '13px', fontWeight: 'bold', fontFamily: 'monospace' }}>{delegate.delegateId || '—'}</span>
                   </div>
-                  <div className="py-2">
-                    <span className="text-warmGray text-xs uppercase tracking-wider block mb-1">Agenda</span>
-                    <span className="text-softGray text-xs leading-relaxed">
+                  <div style={{ padding: '8px 0' }}>
+                    <span style={{ color: '#9CA3AF', fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em', display: 'block', marginBottom: '4px' }}>Agenda</span>
+                    <span style={{ color: '#D1D5DB', fontSize: '11px', lineHeight: '1.5' }}>
                       {agenda || 'Will be uploaded soon'}
                     </span>
                   </div>
                 </div>
 
                 {/* Footer */}
-                <div className="flex items-center justify-between pt-3 border-t" style={{ borderColor: '#413A30' }}>
-                  <div className="flex items-center gap-2">
-                    <FaIdCard className="text-gold text-lg" />
-                    <span className="text-warmGray text-xs">Student Parliament 2026</span>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '12px', borderTop: '1px solid #413A30' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                    <FaIdCard style={{ color: '#C79330', fontSize: '16px' }} />
+                    <span style={{ color: '#9CA3AF', fontSize: '11px' }}>Chhatra Sansad 2026</span>
                   </div>
-                  <div className="w-10 h-10 rounded-lg flex items-center justify-center"
-                    style={{ background: '#C79330' }}>
-                    <span className="text-black font-bold text-xs">TI</span>
+                  <div style={{ width: '40px', height: '40px', borderRadius: '8px', overflow: 'hidden', flexShrink: 0 }}>
+                    <img src="/think-india-logo.png" alt="Think India" style={{ width: '100%', height: '100%', objectFit: 'cover' }} crossOrigin="anonymous" />
                   </div>
                 </div>
               </div>

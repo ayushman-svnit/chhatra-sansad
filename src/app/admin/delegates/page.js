@@ -235,7 +235,7 @@ export default function ManageDelegates() {
               )}
               <input
                 type="text"
-                placeholder="College Name"
+                placeholder="Institute Name"
                 value={formData.college}
                 onChange={(e) => setFormData({...formData, college: e.target.value})}
                 className="px-4 py-3 bg-deepBlack text-white border border-mutedBrown rounded-lg focus:border-gold outline-none"
@@ -329,7 +329,7 @@ export default function ManageDelegates() {
                 <tr>
                   <th className="text-left py-4 px-4 text-gold font-bold">Name</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">Email</th>
-                  <th className="text-left py-4 px-4 text-gold font-bold">College</th>
+                  <th className="text-left py-4 px-4 text-gold font-bold">Institute</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">Committee</th>
                   <th className="text-right py-4 px-4 text-gold font-bold">Actions</th>
                 </tr>
