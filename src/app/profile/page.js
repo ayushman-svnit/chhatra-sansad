@@ -3,16 +3,22 @@ import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { FaStar, FaUniversity, FaEnvelope, FaIdCard, FaUserCircle, FaScroll } from 'react-icons/fa'
+import { FaStar, FaUniversity, FaEnvelope, FaIdCard, FaUserCircle, FaScroll, FaCamera } from 'react-icons/fa'
 import { auth, db } from '@/lib/firebase'
 import { onAuthStateChanged } from 'firebase/auth'
-import { collection, query, where, getDocs } from 'firebase/firestore'
+import { collection, query, where, getDocs, updateDoc, doc } from 'firebase/firestore'
+import { uploadToCloudinary } from '@/lib/cloudinary'
 
 export default function Profile() {
   const router = useRouter()
   const [loading, setLoading] = useState(true)
   const [delegate, setDelegate] = useState(null)
+  const [delegateDocId, setDelegateDocId] = useState(null)
   const [agenda, setAgenda] = useState(null)
+  const [uploading, setUploading] = useState(false)
+
+  const uploadCount = delegate?.photoUploadCount || 0
+  const canUpload = uploadCount < 3
 
   useEffect(() => {
     let isMounted = true
@@ -25,7 +31,9 @@ export default function Profile() {
         const snapshot = await getDocs(q)
 
         if (!snapshot.empty && isMounted) {
-          const delegateData = snapshot.docs[0].data()
+          const docSnap = snapshot.docs[0]
+          setDelegateDocId(docSnap.id)
+          const delegateData = docSnap.data()
           setDelegate(delegateData)
 
           const committeeSnap = await getDocs(collection(db, 'committees'))
@@ -42,6 +50,29 @@ export default function Profile() {
     })
     return () => { isMounted = false; unsubscribe() }
   }, [router])
+
+  const handlePhotoUpload = async (e) => {
+    const file = e.target.files[0]
+    if (!file || !delegateDocId) return
+    if (!canUpload) return
+
+    setUploading(true)
+    try {
+      const url = await uploadToCloudinary(file, 'delegates')
+      const newCount = uploadCount + 1
+      await updateDoc(doc(db, 'delegates', delegateDocId), {
+        photo: url,
+        photoUploadCount: newCount
+      })
+      setDelegate(prev => ({ ...prev, photo: url, photoUploadCount: newCount }))
+    } catch (err) {
+      console.error('Photo upload error:', err)
+      alert('Upload failed: ' + err.message)
+    } finally {
+      setUploading(false)
+      e.target.value = ''
+    }
+  }
 
   if (loading) {
     return (
@@ -65,7 +96,6 @@ export default function Profile() {
 
   return (
     <main className="pt-16 md:pt-20 min-h-screen bg-deepBlack relative overflow-hidden">
-      {/* Subtle bg decoration */}
       <div className="absolute inset-0 pointer-events-none"
         style={{ background: 'radial-gradient(ellipse 80% 50% at 50% 0%, rgba(199,147,48,0.06) 0%, transparent 60%)' }} />
       <div className="absolute inset-0 pointer-events-none opacity-[0.025]"
@@ -81,16 +111,36 @@ export default function Profile() {
             style={{ background: '#16120F', border: '1px solid #413A30' }}>
             <div className="flex flex-col sm:flex-row gap-5 md:gap-6 items-center sm:items-start">
 
-              {/* Avatar */}
-              <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full overflow-hidden flex-shrink-0"
-                style={{ border: '3px solid #C79330' }}>
-                {delegate.photo ? (
-                  <img src={delegate.photo} alt={delegate.name} className="w-full h-full object-cover" />
+              {/* Avatar + Upload */}
+              <div className="flex flex-col items-center gap-2 flex-shrink-0">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 md:w-36 md:h-36 rounded-full overflow-hidden"
+                  style={{ border: '3px solid #C79330' }}>
+                  {delegate.photo ? (
+                    <img src={delegate.photo} alt={delegate.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center bg-darkBronze text-gold text-5xl md:text-6xl">
+                      <FaUserCircle />
+                    </div>
+                  )}
+                </div>
+
+                {/* Upload button */}
+                {canUpload ? (
+                  <label className={`flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-md cursor-pointer transition-colors ${uploading ? 'opacity-50 cursor-not-allowed' : 'bg-gold/20 border border-gold/50 text-gold hover:bg-gold/30'}`}>
+                    <FaCamera className="text-xs" />
+                    {uploading ? 'Uploading...' : 'Change Photo'}
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handlePhotoUpload}
+                      disabled={uploading}
+                    />
+                  </label>
                 ) : (
-                  <div className="w-full h-full flex items-center justify-center bg-darkBronze text-gold text-5xl md:text-6xl">
-                    <FaUserCircle />
-                  </div>
+                  <span className="text-xs text-softGray/50 text-center">Upload limit reached</span>
                 )}
+                <span className="text-xs text-softGray/40">{uploadCount}/3 uploads used</span>
               </div>
 
               {/* Info */}
@@ -109,7 +159,7 @@ export default function Profile() {
             </div>
           </div>
 
-          {/* Stats */}
+          {/* Portfolio */}
           <div className="grid grid-cols-1 gap-3 md:gap-5 mb-5 md:mb-6">
             <motion.div
               initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}

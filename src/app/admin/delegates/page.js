@@ -331,6 +331,7 @@ export default function ManageDelegates() {
                   <th className="text-left py-4 px-4 text-gold font-bold">Email</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">Institute</th>
                   <th className="text-left py-4 px-4 text-gold font-bold">Committee</th>
+                  <th className="text-left py-4 px-4 text-gold font-bold">Portfolio / Beat</th>
                   <th className="text-right py-4 px-4 text-gold font-bold">Actions</th>
                 </tr>
               </thead>
@@ -344,6 +345,11 @@ export default function ManageDelegates() {
                       <span className="bg-gold/20 text-gold px-3 py-1 rounded-full text-sm">
                         {delegate.committee}
                       </span>
+                    </td>
+                    <td className="py-4 px-4 text-softGray text-sm">
+                      {delegate.committee === 'International Press'
+                        ? <span className="text-softGray/70 italic">{delegate.portfolio || '—'}</span>
+                        : delegate.portfolio || '—'}
                     </td>
                     <td className="py-4 px-4 text-right">
                       <button

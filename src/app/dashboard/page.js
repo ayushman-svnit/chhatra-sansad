@@ -178,7 +178,7 @@ export default function Dashboard() {
               </div>
               <div>
                 <p className="text-warmGray text-xs uppercase tracking-wider mb-1">Portfolio</p>
-                <p className="text-white text-sm md:text-base font-semibold">{delegate.portfolio}</p>
+                <p className="text-white text-sm md:text-base font-semibold">{delegate.portfolio || '—'}</p>
               </div>
             </div>
           </motion.div>
