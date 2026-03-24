@@ -4,12 +4,14 @@ import { motion } from 'framer-motion'
 import Link from 'next/link'
 import { FaLandmark, FaGlobe, FaNewspaper, FaUsers, FaUserCircle } from 'react-icons/fa'
 import { db } from '@/lib/firebase'
-import { collection, getDocs, orderBy, query, limit } from 'firebase/firestore'
+import { collection, getDocs, orderBy, query, limit, doc, getDoc, setDoc, increment } from 'firebase/firestore'
 
 export default function Home() {
   const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
   const [speakers, setSpeakers] = useState([])
   const [committees, setCommittees] = useState([])
+  const [visitorCount, setVisitorCount] = useState(null)
+  const [displayCount, setDisplayCount] = useState(0)
 
   useEffect(() => {
     const eventDate = new Date('2026-04-04T09:00:00')
@@ -48,6 +50,45 @@ export default function Home() {
       } catch (err) { console.error(err) }
     }
     fetchCommittees()
+  }, [])
+
+  // Visitor counter — once per session (refresh = new session)
+  useEffect(() => {
+    const trackVisit = async () => {
+      try {
+        if (sessionStorage.getItem('visited')) {
+          // Already counted this session — just read current count
+          const ref = doc(db, 'meta', 'visitorCount')
+          const snap = await getDoc(ref)
+          const count = snap.data()?.count || 85
+          setVisitorCount(count)
+          animateCount(count)
+          return
+        }
+        sessionStorage.setItem('visited', '1')
+        const ref = doc(db, 'meta', 'visitorCount')
+        await setDoc(ref, { count: increment(1) }, { merge: true })
+        const snap = await getDoc(ref)
+        const count = snap.data()?.count || 85
+        setVisitorCount(count)
+        animateCount(count)
+      } catch (err) {
+        console.error('Visitor count error:', err)
+      }
+    }
+
+    const animateCount = (count) => {
+      let start = 0
+      const duration = 1800
+      const step = Math.ceil(count / (duration / 16))
+      const timer = setInterval(() => {
+        start += step
+        if (start >= count) { setDisplayCount(count); clearInterval(timer) }
+        else setDisplayCount(start)
+      }, 16)
+    }
+
+    trackVisit()
   }, [])
 
   const committeeIconMap = {
@@ -205,22 +246,104 @@ export default function Home() {
           style={{ background: 'linear-gradient(to bottom, transparent, #0F0B08)' }} />
       </section>
 
-      {/* ── Countdown ── */}
-      <section className="py-14 bg-darkBrown">
-        <div className="container mx-auto px-4 max-w-[1200px]">
-          <div className="flex justify-center gap-3 sm:gap-6 md:gap-10 flex-wrap">
-            {Object.entries(timeLeft).map(([unit, value]) => (
-              <motion.div key={unit}
-                initial={{ opacity: 0, scale: 0.9 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-                className="bg-darkBrown border border-mutedBrown rounded-lg p-4 sm:p-6 md:p-8 min-w-[72px] sm:min-w-[100px] text-center"
-              >
-                <div className="text-3xl sm:text-4xl md:text-5xl font-bold text-gold mb-1">
-                  {String(value).padStart(2, '0')}
-                </div>
-                <div className="text-xs uppercase tracking-wider text-softGray">{unit}</div>
-              </motion.div>
-            ))}
+      {/* ── Countdown + Visitor Count (100vh together) ── */}
+      <section className="bg-darkBrown flex flex-col items-center justify-center" style={{ minHeight: '100vh' }}>
+        <div className="container mx-auto px-4 max-w-[1200px] w-full flex flex-col items-center justify-center gap-16">
+
+          {/* Countdown */}
+          <div className="w-full">
+            <motion.p
+              initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}
+              className="text-center text-xs uppercase tracking-[0.3em] text-gold/50 mb-6 font-cinzel"
+            >
+              Event Begins In
+            </motion.p>
+            <div className="flex justify-center gap-3 sm:gap-6 md:gap-10 flex-wrap">
+              {Object.entries(timeLeft).map(([unit, value], i) => (
+                <motion.div key={unit}
+                  initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }} transition={{ delay: i * 0.1 }}
+                  className="relative group"
+                >
+                  <div className="bg-deepBlack border border-mutedBrown group-hover:border-gold rounded-xl p-4 sm:p-6 md:p-8 min-w-[72px] sm:min-w-[100px] text-center transition-all duration-300"
+                    style={{ boxShadow: '0 0 0 0 rgba(199,147,48,0)' }}
+                    onMouseEnter={e => e.currentTarget.style.boxShadow = '0 0 20px rgba(199,147,48,0.15)'}
+                    onMouseLeave={e => e.currentTarget.style.boxShadow = '0 0 0 0 rgba(199,147,48,0)'}
+                  >
+                    <motion.div
+                      key={value}
+                      initial={{ opacity: 0, y: -10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="text-3xl sm:text-4xl md:text-5xl font-bold text-gold mb-1 font-cinzel tabular-nums"
+                    >
+                      {String(value).padStart(2, '0')}
+                    </motion.div>
+                    <div className="text-xs uppercase tracking-widest text-softGray/60">{unit}</div>
+                  </div>
+                  {/* Glow dot */}
+                  <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                </motion.div>
+              ))}
+            </div>
           </div>
+
+          {/* Divider */}
+          <motion.div
+            initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="w-48 h-px"
+            style={{ background: 'linear-gradient(to right, transparent, #C79330, transparent)' }}
+          />
+
+          {/* Visitor Count */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }} transition={{ duration: 0.7 }}
+            className="text-center"
+          >
+            <p className="text-xs uppercase tracking-[0.3em] text-gold/50 mb-4 font-cinzel">Total Visitors</p>
+
+            <div className="relative inline-flex items-center justify-center">
+              {/* Outer ring pulse */}
+              <motion.div
+                className="absolute rounded-full border border-gold/20"
+                style={{ width: 160, height: 160 }}
+                animate={{ scale: [1, 1.08, 1], opacity: [0.4, 0.1, 0.4] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
+              />
+              <motion.div
+                className="absolute rounded-full border border-gold/10"
+                style={{ width: 200, height: 200 }}
+                animate={{ scale: [1, 1.06, 1], opacity: [0.3, 0.05, 0.3] }}
+                transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', delay: 0.5 }}
+              />
+
+              {/* Counter box */}
+              <div className="relative z-10 rounded-2xl px-10 py-6 text-center"
+                style={{ background: 'linear-gradient(135deg, #16120F, #0F0B08)', border: '1px solid #413A30' }}>
+                <motion.div
+                  className="text-5xl sm:text-6xl font-bold text-gold font-cinzel tabular-nums"
+                  style={{ textShadow: '0 0 30px rgba(199,147,48,0.4)' }}
+                >
+                  {visitorCount !== null ? displayCount.toLocaleString() : '—'}
+                </motion.div>
+                <div className="flex items-center justify-center gap-2 mt-2">
+                  <motion.div
+                    className="w-2 h-2 rounded-full bg-gold"
+                    animate={{ scale: [1, 1.5, 1], opacity: [1, 0.4, 1] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                  />
+                  <span className="text-softGray/60 text-xs uppercase tracking-widest font-cinzel">Live</span>
+                </div>
+              </div>
+            </div>
+
+            <p className="text-softGray/40 text-xs mt-5 tracking-wider font-cinzel uppercase">
+              People have visited this page
+            </p>
+          </motion.div>
+
         </div>
       </section>
 
