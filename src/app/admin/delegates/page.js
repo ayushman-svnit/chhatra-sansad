@@ -27,6 +27,7 @@ export default function ManageDelegates() {
   })
   const [submitting, setSubmitting] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [filterCommittee, setFilterCommittee] = useState('All')
 
   const committeeAgendas = {
     'Lok Sabha': 'Deliberation on the implementation of Uniform Civil Code in India',
@@ -321,6 +322,23 @@ export default function ManageDelegates() {
           </motion.div>
         )}
 
+        {/* Filter Bar */}
+        <div className="flex flex-wrap gap-2 mb-4">
+          {['All', 'Lok Sabha', 'AIPPM', 'G20', 'International Press'].map((c) => (
+            <button
+              key={c}
+              onClick={() => setFilterCommittee(c)}
+              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                filterCommittee === c
+                  ? 'bg-gold text-black'
+                  : 'bg-darkBronze text-softGray border border-mutedBrown hover:border-gold hover:text-gold'
+              }`}
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+
         {/* Delegates List */}
         <div className="bg-darkBronze border border-mutedBrown rounded-xl overflow-hidden">
           <div className="overflow-x-auto">
@@ -336,7 +354,7 @@ export default function ManageDelegates() {
                 </tr>
               </thead>
               <tbody>
-                {delegates.map((delegate) => (
+                {delegates.filter(d => filterCommittee === 'All' || d.committee === filterCommittee).map((delegate) => (
                   <tr key={delegate.id} className="border-b border-mutedBrown hover:bg-darkBrown/50">
                     <td className="py-4 px-4 text-white font-semibold">{delegate.name}</td>
                     <td className="py-4 px-4 text-softGray">{delegate.email}</td>
@@ -370,9 +388,9 @@ export default function ManageDelegates() {
               </tbody>
             </table>
           </div>
-          {delegates.length === 0 && (
+          {delegates.filter(d => filterCommittee === 'All' || d.committee === filterCommittee).length === 0 && (
             <div className="text-center py-12 text-softGray">
-              No delegates added yet. Click "Add Delegate" to create one.
+              {delegates.length === 0 ? 'No delegates added yet. Click "Add Delegate" to create one.' : `No delegates in ${filterCommittee}.`}
             </div>
           )}
         </div>
