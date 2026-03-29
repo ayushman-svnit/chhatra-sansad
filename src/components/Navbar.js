@@ -49,6 +49,7 @@ export default function Navbar() {
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
     { name: 'Committees', path: '/committees' },
+    { name: 'Speakers', path: '/speakers' },
     { name: 'Schedule', path: '/schedule' },
     { name: 'Gallery', path: '/gallery' },
     { name: 'Announcements', path: '/announcements' },

@@ -418,28 +418,36 @@ export default function Home() {
           {speakers.length === 0 ? (
             <p className="text-center text-softGray">Speakers will be announced soon.</p>
           ) : (
-            <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-10">
-              {speakers.map((speaker, index) => (
-                <motion.div key={speaker.id}
-                  initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }} transition={{ delay: index * 0.1 }}
-                  whileHover={{ scale: 1.05 }}
-                  className="text-center group bg-darkBronze border border-mutedBrown hover:border-gold rounded-2xl p-6 sm:p-8 transition-all duration-300"
-                >
-                  <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 rounded-full border-4 border-gold overflow-hidden">
-                    {speaker.photo ? (
-                      <img src={speaker.photo} alt={speaker.name} className="w-full h-full object-cover" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center bg-mutedBrown text-gold text-4xl">
-                        <FaUserCircle />
-                      </div>
-                    )}
-                  </div>
-                  <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">{speaker.name}</h3>
-                  <p className="text-gold uppercase text-xs sm:text-sm tracking-wider font-semibold">{speaker.role}</p>
-                </motion.div>
-              ))}
-            </div>
+            <>
+              <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-10">
+                {speakers.map((speaker, index) => (
+                  <motion.div key={speaker.id}
+                    initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }} transition={{ delay: index * 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                    className="text-center group bg-darkBronze border border-mutedBrown hover:border-gold rounded-2xl p-6 sm:p-8 transition-all duration-300"
+                  >
+                    <div className="w-24 h-24 sm:w-32 sm:h-32 mx-auto mb-4 rounded-full border-4 border-gold overflow-hidden">
+                      {speaker.photo ? (
+                        <img src={speaker.photo} alt={speaker.name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center bg-mutedBrown text-gold text-4xl">
+                          <FaUserCircle />
+                        </div>
+                      )}
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">{speaker.name}</h3>
+                    <p className="text-gold uppercase text-xs sm:text-sm tracking-wider font-semibold">{speaker.role}</p>
+                  </motion.div>
+                ))}
+              </div>
+              <div className="text-center mt-10">
+                <Link href="/speakers"
+                  className="inline-block border border-gold text-gold hover:bg-gold hover:text-black font-bold py-3 px-8 rounded-md text-sm transition-all duration-300 tracking-wider uppercase font-cinzel">
+                  View All Speakers & Guests
+                </Link>
+              </div>
+            </>
           )}
         </div>
       </section>
