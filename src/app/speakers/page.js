@@ -77,9 +77,14 @@ export default function Speakers() {
                   <h3 className="text-xl font-bold text-white mb-2 group-hover:text-gold transition-colors">
                     {speaker.name}
                   </h3>
-                  <p className="text-gold text-sm uppercase tracking-wider font-semibold mb-3">
+                  <p className="text-gold text-sm uppercase tracking-wider font-semibold mb-1">
                     {speaker.role}
                   </p>
+                  {speaker.committee && (
+                    <p className="text-softGray/60 text-xs uppercase tracking-wider mb-3">
+                      {speaker.committee}
+                    </p>
+                  )}
                   {speaker.bio && (
                     <p className="text-softGray text-sm leading-relaxed">{speaker.bio}</p>
                   )}

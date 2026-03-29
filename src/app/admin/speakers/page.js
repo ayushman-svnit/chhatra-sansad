@@ -20,6 +20,7 @@ export default function ManageSpeakers() {
     role: '',
     bio: '',
     photo: '',
+    committee: '',
     order: 1
   })
 
@@ -108,6 +109,7 @@ export default function ManageSpeakers() {
       role: speaker.role,
       bio: speaker.bio,
       photo: speaker.photo,
+      committee: speaker.committee || '',
       order: speaker.order
     })
     setEditingId(speaker.id)
@@ -133,6 +135,7 @@ export default function ManageSpeakers() {
       role: '',
       bio: '',
       photo: '',
+      committee: '',
       order: 1
     })
     setEditingId(null)
@@ -184,7 +187,7 @@ export default function ManageSpeakers() {
                   />
                 </div>
                 <div>
-                  <label className="block font-semibold mb-2 text-softGray">Role</label>
+                  <label className="block font-semibold mb-2 text-softGray">Role / Designation</label>
                   <input
                     type="text"
                     value={formData.role}
@@ -193,6 +196,20 @@ export default function ManageSpeakers() {
                     placeholder="e.g., Chief Guest"
                     required
                   />
+                </div>
+                <div>
+                  <label className="block font-semibold mb-2 text-softGray">Committee (optional)</label>
+                  <select
+                    value={formData.committee}
+                    onChange={(e) => setFormData({...formData, committee: e.target.value})}
+                    className="w-full px-4 py-3 bg-darkBrown border border-mutedBrown rounded-lg text-white focus:border-gold focus:outline-none"
+                  >
+                    <option value="">Guest / General (no committee)</option>
+                    <option value="Lok Sabha">Lok Sabha</option>
+                    <option value="AIPPM">AIPPM</option>
+                    <option value="G20">G20</option>
+                    <option value="International Press">International Press</option>
+                  </select>
                 </div>
               </div>
 
@@ -270,7 +287,10 @@ export default function ManageSpeakers() {
                     className="w-32 h-32 rounded-full object-cover mx-auto mb-4 border-2 border-gold"
                   />
                   <h3 className="text-xl font-bold text-white mb-1">{speaker.name}</h3>
-                  <p className="text-gold text-sm mb-2">{speaker.role}</p>
+                  <p className="text-gold text-sm mb-1">{speaker.role}</p>
+                  {speaker.committee && (
+                    <p className="text-softGray/60 text-xs mb-2 uppercase tracking-wider">{speaker.committee}</p>
+                  )}
                   <p className="text-softGray text-sm mb-3">{speaker.bio}</p>
                   <p className="text-xs text-softGray">Order: {speaker.order}</p>
                 </div>
