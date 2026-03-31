@@ -28,6 +28,7 @@ export default function ManageDelegates() {
   const [submitting, setSubmitting] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [filterCommittee, setFilterCommittee] = useState('All')
+  const [searchQuery, setSearchQuery] = useState('')
 
   const committeeAgendas = {
     'Lok Sabha': 'Deliberation on the implementation of Uniform Civil Code in India',
@@ -323,20 +324,29 @@ export default function ManageDelegates() {
         )}
 
         {/* Filter Bar */}
-        <div className="flex flex-wrap gap-2 mb-4">
-          {['All', 'Lok Sabha', 'AIPPM', 'G20', 'International Press'].map((c) => (
-            <button
-              key={c}
-              onClick={() => setFilterCommittee(c)}
-              className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
-                filterCommittee === c
-                  ? 'bg-gold text-black'
-                  : 'bg-darkBronze text-softGray border border-mutedBrown hover:border-gold hover:text-gold'
-              }`}
-            >
-              {c}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div className="flex flex-wrap gap-2">
+            {['All', 'Lok Sabha', 'AIPPM', 'G20', 'International Press'].map((c) => (
+              <button
+                key={c}
+                onClick={() => setFilterCommittee(c)}
+                className={`px-4 py-2 rounded-lg text-sm font-semibold transition-all ${
+                  filterCommittee === c
+                    ? 'bg-gold text-black'
+                    : 'bg-darkBronze text-softGray border border-mutedBrown hover:border-gold hover:text-gold'
+                }`}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
+          <input
+            type="text"
+            placeholder="Search by name..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="px-4 py-2 bg-darkBronze text-white border border-mutedBrown rounded-lg focus:border-gold outline-none text-sm w-56"
+          />
         </div>
 
         {/* Delegates List */}
@@ -354,7 +364,10 @@ export default function ManageDelegates() {
                 </tr>
               </thead>
               <tbody>
-                {delegates.filter(d => filterCommittee === 'All' || d.committee === filterCommittee).map((delegate) => (
+                {delegates.filter(d =>
+                  (filterCommittee === 'All' || d.committee === filterCommittee) &&
+                  (searchQuery === '' || d.name?.toLowerCase().includes(searchQuery.toLowerCase()))
+                ).map((delegate) => (
                   <tr key={delegate.id} className="border-b border-mutedBrown hover:bg-darkBrown/50">
                     <td className="py-4 px-4 text-white font-semibold">{delegate.name}</td>
                     <td className="py-4 px-4 text-softGray">{delegate.email}</td>
@@ -388,7 +401,10 @@ export default function ManageDelegates() {
               </tbody>
             </table>
           </div>
-          {delegates.filter(d => filterCommittee === 'All' || d.committee === filterCommittee).length === 0 && (
+          {delegates.filter(d =>
+            (filterCommittee === 'All' || d.committee === filterCommittee) &&
+            (searchQuery === '' || d.name?.toLowerCase().includes(searchQuery.toLowerCase()))
+          ).length === 0 && (
             <div className="text-center py-12 text-softGray">
               {delegates.length === 0 ? 'No delegates added yet. Click "Add Delegate" to create one.' : `No delegates in ${filterCommittee}.`}
             </div>
